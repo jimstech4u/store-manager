@@ -274,6 +274,13 @@
   cursor: default;
 }
 
+/* A part ticked that cannot be counted yet. Said, not blocked: the rest of the item still saves. */
+.partProblem {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--danger);
+}
+
 .addParentWhy {
   margin: 0;
   padding-left: var(--space-2);

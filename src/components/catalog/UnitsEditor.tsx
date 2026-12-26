@@ -6,6 +6,7 @@ import { Field } from '@/components/ui/Field';
 import { UnitPicker } from '@/components/catalog/UnitPicker';
 import { unitGaps, type ProductUnit, type StoreUnit } from '@/lib/stacks/product-units';
 import { TrashIcon, PlusIcon } from '@/components/ui/Icon';
+import { partProblem } from '@/lib/part-problem';
 import styles from './UnitsEditor.module.css';
 
 /**
@@ -566,6 +567,12 @@ export function UnitsEditor({
               Any amount — it is weighed
             </button>
           </div>
+
+          {partProblem(units, u) && (
+            <p className={styles.partProblem} role="status">
+              {partProblem(units, u)}
+            </p>
+          )}
 
         </>
       )}

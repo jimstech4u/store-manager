@@ -135,3 +135,22 @@ export function stockRules(shape: { wholeDigit: boolean }): QuantityRules {
 export function isAllowedQty(value: number, rules: QuantityRules): boolean {
   return snapQty(value, rules) === Number(value.toFixed(4));
 }
+
+/**
+ * The parts ticked on a shape that cannot be counted, because the shape is not made of enough
+ * smaller ones: half of a Can that says nothing about the cans inside it is half of the smallest
+ * thing the shop counts.
+ *
+ * Said on the item's form while the box is being ticked. Coke Can was ticked "Halves too" with no
+ * Piece inside it, and the first anybody heard of it was a payment refused with the customer
+ * waiting (0282 stops the till offering such a part; this tells the shop how to get it back).
+ */
+export function partsNotCountable(baseQty: number, rules: QuantityRules): number[] {
+  if (!rules.wholeDigit || !Number.isFinite(baseQty)) return [];
+  const ticked = [
+    rules.allowHalf ? 0.5 : 0,
+    rules.allowQuarter ? 0.25 : 0,
+    rules.allowThreeQuarter ? 0.75 : 0,
+  ].filter((p) => p > 0);
+  return ticked.filter((p) => !Number.isInteger(Number((baseQty * p).toFixed(6))));
+}

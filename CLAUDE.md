@@ -301,6 +301,9 @@ all answered by the shop:
 
 Quantities a customer may buy are `whole_digit` plus `allow_quarter` / `allow_half` /
 `allow_three_quarter` — ticking whole and half means 1, 1.5, 2, 2.5 and refuses the rest.
+A tick is what the shop WANTS; the readers offer a part only when it comes out as whole base units (0282), so a
+lone Can worth one sells whole until it says how many pieces it holds. `partProblem` says that on the form. An
+item that has traded cannot simply gain a smaller shape: its rows are re-said once, with the owner's yes (0272, 0283).
 
 The editor was two lists, "Sold in" and "Bought in", with a note under the second explaining that
 anything you also sell is "already above". That explanation was the design telling on itself. One
